@@ -25,22 +25,10 @@ public class GraphPractice {
    * @return a sorted list of reachable strings starting with c
    */
   public static List<String> stringsStartingWith(Vertex<String> starting, char c) {
-    return stringsStartingWith(starting, c, new HashSet<>(), new ArrayList<>());
+    return null;
   }
 
-  private static List<String> stringsStartingWith(Vertex<String> current, char target, Set<Vertex<String>> visited, List<String> list){
-    if(current==null || visited.contains(current)) return new ArrayList<>();
-    visited.add(current);
 
-    if(current.data.charAt(0) == target) list.add(current.data);
-
-    for(Vertex<String> neighbor : current.neighbors){
-      stringsStartingWith(neighbor, target, visited, list);
-    }
-
-    Collections.sort(list);
-    return list;
-  }
 
   /**
    * Returns true if and only if there is a self-loop among the vertices reachable
@@ -62,18 +50,6 @@ public class GraphPractice {
    * @return true if a reachable vertex has a self-loop, false otherwise
    */
   public static <T> boolean hasSelfLoop(Vertex<T> starting) {
-    return hasSelfLoop(starting, new HashSet<>());
-  }
-
-  private static <T> boolean hasSelfLoop(Vertex<T> current, Set<Vertex<T>> visited){
-    if(current==null || visited.contains(current)) return false;
-    visited.add(current);
-
-    for(Vertex<T> neighbor : current.neighbors){
-      if(current==neighbor) return true;
-      if(hasSelfLoop(neighbor, visited)) return true;
-    }
-
     return false;
   }
 
@@ -96,21 +72,7 @@ public class GraphPractice {
    * @return the sum of all reachable vertex values
    */
   public static int sumReachable(Vertex<Integer> starting) {
-    return sumReachable(starting, new HashSet<>());
-  }
-
-  private static int sumReachable(Vertex<Integer> current, Set<Vertex<Integer>> visited){
-    if(current==null || visited.contains(current)) return 0;
-    visited.add(current);
-
-    int total = 0;
-    total += current.data;
-
-    for(Vertex<Integer> neighbor : current.neighbors){
-      total += sumReachable(neighbor, visited);
-    }
-
-    return total;
+    return 0;
   }
 
   /**
@@ -136,20 +98,6 @@ public class GraphPractice {
    * @return whether an all-even path exists from starting to ending
    */
   public static boolean evenPathExists(Vertex<Integer> starting, Vertex<Integer> ending) {
-    return evenPathExists(starting, ending, new HashSet<>());
-  }
-
-  private static boolean evenPathExists(Vertex<Integer> current, Vertex<Integer> target, Set<Vertex<Integer>> visited){
-    if(current==null || visited.contains(current) || visited.contains(target)) return false;
-    visited.add(current);
-
-    if(current.data%2 != 0) return false;
-    if(current==target) return true;
-
-    for(Vertex<Integer> neighbor : current.neighbors){
-      if(evenPathExists(neighbor, target, visited)) return true;
-    }
-
     return false;
   }
 
@@ -174,20 +122,6 @@ public class GraphPractice {
    * @return the number of reachable sinks
    */
   public static <T> int countSinks(Vertex<T> starting) {
-    return countSinks(starting, new HashSet<>());
-  }
-
-  private static <T> int countSinks(Vertex<T> current, Set<Vertex<T>> visited){
-    if(current==null || visited.contains(current)) return 0;
-    visited.add(current);
-
-    int total = 0;
-    if(current.neighbors.isEmpty()) total++;
-
-    for(Vertex<T> neighbor : current.neighbors){
-      total += countSinks(neighbor, visited);
-    }
-
-    return total;
+    return 0;
   }
 }
